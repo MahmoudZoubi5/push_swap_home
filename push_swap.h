@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/11/28 21:46:23 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/11/28 21:49:55 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,13 @@
 
 typedef struct s_stack
 {
-	int				content;
+	int				value;
 	int				index;
 	struct s_stack	*next;
 }					t_stack;
 
 // stack:
-t_stack				*new_node(int content, int index);
+t_stack				*new_node(int value, int index);
 void				add_back(t_stack **st, t_stack *new);
 void				clear(t_stack **st);
 t_stack				*last(t_stack *st);

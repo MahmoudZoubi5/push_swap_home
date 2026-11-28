@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 14:01:29 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/11/23 14:21:02 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/11/28 21:49:55 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	check_duplicate_number(t_stack *stack)
 		temp = stack->next;
 		while (temp != NULL && temp != stack && is_duplicate == 0)
 		{
-			if (temp->content == stack->content)
+			if (temp->value == stack->value)
 				is_duplicate = 1;
 			temp = temp->next;
 		}
