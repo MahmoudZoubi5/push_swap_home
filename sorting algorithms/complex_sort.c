@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 20:42:00 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/11/30 22:39:37 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/11/30 22:54:14 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static void	marge(t_stack **stack_a, t_stack **stack_b)
 	}
 }
 
-void	complex_sort(t_stack **stack_a, t_stack **stack_b)
+void	complex_radix_sort(t_stack **stack_a, t_stack **stack_b)
 {
 	int	size;
 	int	bit;
