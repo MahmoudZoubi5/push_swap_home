@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   assign_indices.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oalzubi <oalzubi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:51:02 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/11/28 18:55:09 by oalzubi          ###   ########.fr       */
+/*   Updated: 2026/11/30 20:17:40 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void assign_indices(t_stack *stack)
 {

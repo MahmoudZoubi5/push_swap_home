@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   simple sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oalzubi <oalzubi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:12:21 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/11/28 18:55:09 by oalzubi          ###   ########.fr       */
+/*   Updated: 2026/11/30 20:27:21 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 
 void selection_sort(t_stack **stack_a, t_stack **stack_b)
@@ -32,10 +32,10 @@ void selection_sort(t_stack **stack_a, t_stack **stack_b)
         {
             while (*stack_a != min_node)
             {
-                if (index_of(*stack_a, min_node->value) < stack_size(*stack_a) / 2)
-                    rotate(stack_a);
-                else
-                    reverse_rotate(stack_a);
+                //if (index_of(*stack_a, min_node->value) < stack_size(*stack_a) / 2)
+                //  rotate(stack_a);
+                //else
+                //    reverse_rotate(stack_a);
             }
             push(stack_a, stack_b);
         }

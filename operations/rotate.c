@@ -6,11 +6,11 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:35:10 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/11/23 12:04:37 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/11/30 20:16:48 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	rotate(t_stack **stack)
 {

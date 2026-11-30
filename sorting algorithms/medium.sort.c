@@ -3,30 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   medium.sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oalzubi <oalzubi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 20:52:14 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/11/28 18:55:09 by oalzubi          ###   ########.fr       */
+/*   Updated: 2026/11/30 20:23:52 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
-
-
-#include "push_swap.h"
-
-int	stack_size(t_stack *stack)
-{
-	int	size;
-
-	size = 0;
-	while (stack)
-	{
-		size++;
-		stack = stack->next;
-	}
-	return (size);
-}
+#include "../push_swap.h"
 
 int	max_position(t_stack *stack)
 {
@@ -115,7 +99,7 @@ void	push_back(t_stack **a, t_stack **b)
 		else
 		{
 			while (pos++ < size)
-				rotate_reverse(b);
+				reverse_rotate(b);
 		}
 		push(a, b);
 	}

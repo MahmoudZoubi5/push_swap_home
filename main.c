@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 13:21:51 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/11/28 21:51:34 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/11/30 22:38:46 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,26 @@
 
 int	main(int ac, char **av)
 {
-	t_stack	*stack;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
+	t_stack *temp;
 	int		is_bench;
 
 	is_bench = 0;
-	stack = parsing(ac, av, &is_bench);
-	while (stack != NULL)
+	stack_a = parsing(ac, av, &is_bench);
+	temp = stack_a;
+	while (temp != NULL)
 	{
-		ft_printf("index : %d ----> val: %d\n", stack->index, stack->value);
-		stack = stack->next;
+		ft_printf("%d ", temp->value);
+		temp = temp->next;
+	}
+	(&stack_a, &stack_b);
+ 
+	ft_printf("\nafter sort \n");
+	temp = stack_a;
+	while (temp != NULL)
+	{
+		ft_printf("%d ", temp->value);
+		temp = temp->next;
 	}
 }

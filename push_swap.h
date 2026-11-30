@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/11/28 21:51:32 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/11/30 21:08:03 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void				add_back(t_stack **st, t_stack *new);
 void				clear(t_stack **st);
 t_stack				*last(t_stack *st);
 void				delone(t_stack *st);
-void				marge_two_stacks(t_stack *d, t_stack *s);
+unsigned int		stack_size(t_stack *st);
 
 // parse number;
 t_stack				*check_number(char **str_array);
@@ -53,5 +53,15 @@ size_t				ft_strlen(const char *s);
 
 // main functions:
 t_stack				*parsing(int ac, char **av, int *bench);
+
+// operation
+void				push(t_stack **src, t_stack **dest);
+void				reverse_rotate(t_stack **stack);
+void				rotate(t_stack **stack);
+void				swap(t_stack **stack);
+void				reverse_rotate(t_stack **stack);
+
+// sort
+void				complex_sort(t_stack **stack_a, t_stack **stack_b);
 
 #endif
