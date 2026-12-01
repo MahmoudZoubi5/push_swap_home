@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 13:21:51 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/11/30 22:51:28 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:44:49 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	main(int ac, char **av)
 		ft_printf("%d ", temp->value);
 		temp = temp->next;
 	}
-	chunk_sort(&stack_a, &stack_b);
+	complex_radix_sort(&stack_a, &stack_b);
  
 	ft_printf("\nafter sort \n");
 	temp = stack_a;
