@@ -3,15 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   simple sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: oalzubi <oalzubi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:12:21 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/01 20:52:45 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:58:55 by oalzubi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
+int	index_of(t_stack *stack, int value)
+{
+	int	index = 0;
+
+	while (stack)
+	{
+		if (stack->value == value)
+			return (index);
+		stack = stack->next;
+		index++;
+	}
+	return (-1);
+}
 
 void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b)
 {
@@ -34,10 +47,10 @@ void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b)
 		{
 			while ((*stack_a)->value != min_node->value)
 			{
-				// if (index_of(*stack_a,min_node->value) < stack_size(*stack_a)/ 2)
-				//  rotate(stack_a);
-				// else
-				reverse_rotate(stack_a);
+				if (index_of(*stack_a,min_node->value) < stack_size(*stack_a)/ 2)
+					rotate(stack_a);
+				else
+					reverse_rotate(stack_a);
 			}
 			push(stack_a, stack_b);
 		}
