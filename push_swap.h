@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/01 20:06:34 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:53:47 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ void				clear(t_stack **st);
 t_stack				*last(t_stack *st);
 void				delone(t_stack *st);
 unsigned int		stack_size(t_stack *st);
+void				push_all(t_stack **from, t_stack **to);
 
 // parse number;
 t_stack				*check_number(char **str_array);

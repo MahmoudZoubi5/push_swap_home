@@ -6,19 +6,12 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:12:21 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/01 20:46:56 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:52:45 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	marge(t_stack **stack_a, t_stack **stack_b)
-{
-	while (*stack_b)
-	{
-		push(stack_b, stack_a);
-	}
-}
 
 void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b)
 {
@@ -50,5 +43,5 @@ void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b)
 		}
 	}
 
-	marge(stack_a, stack_b);
+	push_all(stack_b, stack_a);
 }

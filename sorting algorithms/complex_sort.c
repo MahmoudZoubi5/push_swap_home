@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 20:42:00 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/11/30 22:54:14 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:54:31 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,14 +32,6 @@ static void	decide(t_stack **stack_a, t_stack **stack_b, int bit, int stack_size
 	}
 }
 
-static void	marge(t_stack **stack_a, t_stack **stack_b)
-{
-	while (*stack_b)	
-	{
-		ft_printf("val b = %d\n", (*stack_b)->value);
-		push(stack_b, stack_a);	
-	}
-}
 
 void	complex_radix_sort(t_stack **stack_a, t_stack **stack_b)
 {
@@ -51,7 +43,7 @@ void	complex_radix_sort(t_stack **stack_a, t_stack **stack_b)
 	while (bit <= 31)
 	{
 		decide(stack_a, stack_b, bit, size);
-		marge(stack_a, stack_b);
+		push_all(stack_b, stack_a);
 		ft_printf("after marge\n");
 		t_stack *temp = *stack_a;
 		while (temp != NULL)
