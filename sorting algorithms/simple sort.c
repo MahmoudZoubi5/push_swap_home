@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oalzubi <oalzubi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:12:21 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/01 20:58:55 by oalzubi          ###   ########.fr       */
+/*   Updated: 2026/12/01 21:09:37 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,9 @@
 
 int	index_of(t_stack *stack, int value)
 {
-	int	index = 0;
+	int	index;
 
+	index = 0;
 	while (stack)
 	{
 		if (stack->value == value)
@@ -26,28 +27,35 @@ int	index_of(t_stack *stack, int value)
 	return (-1);
 }
 
+int	find_min(t_stack *s)
+{
+	int min;
+	
+	min = s->value;
+	while (s)
+	{
+		if (s->value < min)
+			min = s->value;
+		s = s->next;
+	}
+	return (min);
+}
+
 void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack *min_node;
-	t_stack *current = *stack_a;
+	int min_val;
 
 	while (*stack_a)
 	{
-		min_node = *stack_a;
-		current = *stack_a;
-		while (current)
-		{
-			if (current->value < min_node->value)
-				min_node = current;
-			current = current->next;
-		}
-		if (min_node == *stack_a)
+		min_val = find_min(*stack_a);
+		if (min_val == (*stack_a)->value)
 			push(stack_a, stack_b);
 		else
 		{
-			while ((*stack_a)->value != min_node->value)
+			while ((*stack_a)->value != min_val)
 			{
-				if (index_of(*stack_a,min_node->value) < stack_size(*stack_a)/ 2)
+				if (index_of(*stack_a, min_val) < stack_size(*stack_a)
+					/ 2)
 					rotate(stack_a);
 				else
 					reverse_rotate(stack_a);
