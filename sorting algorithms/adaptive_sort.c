@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 19:41:16 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/01 19:55:25 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:11:10 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,17 @@ void	adaptive_sort(t_stack *stack_a, t_stack *stack_b)
 	double	disorder;
 
 	disorder = checking_disorder(stack_a);
-	if(disorder < 0.2)
+	if (stack_size(stack_a) <= 5)
 	{
-		// simple
+		simple_selection_sort(stack_a, stack_b);
+	}
+	else if(disorder < 0.2)
+	{
+		simple_selection_sort(stack_a, stack_b);
 	}
 	else if (disorder < 0.5)
 	{
-		// medium
+		medium_chunk_sort(stack_a, stack_b);
 	}
 	else
 	{
