@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 20:52:14 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/11/30 20:23:52 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:06:05 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ void	push_back(t_stack **a, t_stack **b)
 	}
 }
 
-void	chunk_sort(t_stack **a, t_stack **b)
+void	medium_chunk_sort(t_stack **a, t_stack **b)
 {
 	push_chunks(a, b);
 	push_back(a, b);

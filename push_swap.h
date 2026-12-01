@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/01 19:42:07 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:06:34 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,8 @@ void				reverse_rotate(t_stack **stack);
 
 // sort
 void				complex_radix_sort(t_stack **stack_a, t_stack **stack_b);
-void				chunk_sort(t_stack **a, t_stack **b);
+void				medium_chunk_sort(t_stack **a, t_stack **b);
+void				simple_selection_sort(t_stack **stack_a, t_stack **stack_b);
 
 // other
 double				checking_disorder(t_stack *stack);

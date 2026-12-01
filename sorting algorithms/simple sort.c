@@ -6,14 +6,14 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:12:21 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/11/30 20:27:21 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:05:49 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
 
-void selection_sort(t_stack **stack_a, t_stack **stack_b)
+void simple_selection_sort(t_stack **stack_a, t_stack **stack_b)
 {
     t_stack *min_node = *stack_a;
     t_stack *current = *stack_a;
