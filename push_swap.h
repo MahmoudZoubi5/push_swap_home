@@ -3,10 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: oalzubi <oalzubi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/02 19:00:46 by mahal-zo         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/02 19:04:59 by oalzubi          ###   ########.fr       */
+>>>>>>> 0bf0ed3 (refactor: update author information and improve function signatures in medium.sort.c)
 /*                                                                            */
 /* ************************************************************************** */
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: oalzubi <oalzubi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 20:52:14 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/01 21:32:34 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:05:04 by oalzubi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,37 +34,31 @@ int	max_position(t_stack *stack)
 	return (max_pos);
 }
 
-void	push_chunk(t_stack **a, t_stack **b,
-		int start, int end, int count)
+void	push_chunk(t_stack **a, t_stack **b, int end, t_bench *bench)
 {
 	int	i;
+	int	count;
 
 	i = 0;
+	count = stack_size(*a);
 	while (i < count && *a)
 	{
-		if ((*a)->index >= start && (*a)->index <= end)
+		if ((*a)->index <= end)
 		{
-			if ((*a)->index < start + (end - start + 1) / 2)
-			{
-				push(a, b);
-				rotate(b);
-			}
-			else
-				push(a, b);
+			push(a, b, 'b', bench);
 		}
 		else
-			rotate(a);
+			rotate(a, 'a', bench);
 		i++;
 	}
 }
 
-void	push_chunks(t_stack **a, t_stack **b)
+void	push_chunks(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	size;
 	int	chunk_size;
 	int	start;
 	int	end;
-	int	count;
 
 	size = stack_size(*a);
 	chunk_size = 1;
@@ -76,13 +70,12 @@ void	push_chunks(t_stack **a, t_stack **b)
 		end = start + chunk_size - 1;
 		if (end >= size)
 		end = size - 1;
-		count = stack_size(*a);
-		push_chunk(a, b, start, end, count); 
+		push_chunk(a, b, end, bench);
 		start += chunk_size;
 	}
 }
 
-void	push_back(t_stack **a, t_stack **b)
+void	push_back(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	pos;
 	int	size;
@@ -94,20 +87,19 @@ void	push_back(t_stack **a, t_stack **b)
 		if (pos <= size / 2)
 		{
 			while (pos-- > 0)
-			rotate(b);
+			rotate(b, 'b', bench);
 		}
 		else
 		{
 			while (pos++ < size)
-			reverse_rotate(b);
+			reverse_rotate(b, 'b', bench);
 		}
-		push(b, a);
+		push(b, a, 'a', bench);
 	}
 }
 
-void	medium_chunk_sort(t_stack **a, t_stack **b)
+void	medium_chunk_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	assign_indices(*a);
-	push_chunks(a, b);
-	push_back(a, b);
+	push_chunks(a, b, bench);
+	push_back(a, b, bench);
 }
