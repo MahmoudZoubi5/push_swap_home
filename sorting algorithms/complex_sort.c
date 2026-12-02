@@ -6,27 +6,29 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 20:42:00 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/02 16:54:44 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:56:32 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
 static void	decide(t_stack **stack_a, t_stack **stack_b, int bit,
-		int stack_size)
+		t_bench *bench)
 {
 	int	temp_val;
+	int	size;
 
-	while (stack_size--)
+	size = stack_size(stack_a);
+	while (size--)
 	{
 		temp_val = (*stack_a)->index;
 		if ((temp_val >> bit) & 1)
 		{
-			rotate(stack_a);
+			rotate(stack_a, 'a', bench);
 		}
 		else
 		{
-			push(stack_a, stack_b);
+			push(stack_a, stack_b, 'b', bench);
 		}
 	}
 }
@@ -44,21 +46,19 @@ static int	get_max_bit(int size)
 	return (max_bit + 1);
 }
 
-void	complex_radix_sort(t_stack **stack_a, t_stack **stack_b)
+void	complex_radix_sort(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
-	int		size;
 	int		bit;
 	int		max_bit;
 	t_stack	*temp;
 
 	assign_indices(*stack_a);
-	size = stack_size(*stack_a);
 	bit = 0;
-	max_bit = get_max_bit(size);
+	max_bit = get_max_bit(stack_size(stack_a));
 	while (bit <= max_bit)
 	{
-		decide(stack_a, stack_b, bit, size);
-		push_all(stack_b, stack_a);
+		decide(stack_a, stack_b, bit, bench);
+		push_all(stack_b, stack_a, 'a', bench);
 		temp = *stack_a;
 		while (temp != NULL)
 		{

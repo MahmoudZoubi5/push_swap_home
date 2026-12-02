@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/02 18:33:31 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:00:46 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,8 @@ void				clear(t_stack **st);
 t_stack				*last(t_stack *st);
 void				delone(t_stack *st);
 int					stack_size(t_stack *st);
-void				push_all(t_stack **from, t_stack **to);
+void				push_all(t_stack **from, t_stack **to, char op,
+						t_bench *bench);
 
 // parse number;
 t_stack				*check_number(char **str_array);
@@ -89,10 +90,11 @@ void				reverse_rotate_a_reverse_rotate_b(t_stack **stack_a,
 						t_stack **stack_b, t_bench *bench);
 
 // sort
-void				complex_radix_sort(t_stack **stack_a, t_stack **stack_b);
+void				complex_radix_sort(t_stack **stack_a, t_stack **stack_b,
+						t_bench *bench);
 void				medium_chunk_sort(t_stack **a, t_stack **b);
-void				simple_selection_sort(t_stack **stack_a, t_stack **stack_b);
-
+void				simple_selection_sort(t_stack **stack_a, t_stack **stack_b,
+						t_bench *bench);
 // other
 double				checking_disorder(t_stack *stack);
 void				assign_indices(t_stack *stack);

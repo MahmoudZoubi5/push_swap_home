@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:12:21 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/02 16:56:32 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:59:03 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,8 @@ int	find_min(t_stack *s)
 	return (min);
 }
 
-void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b)
+void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b,
+		t_bench *bench)
 {
 	int	min_val;
 
@@ -49,19 +50,18 @@ void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b)
 	{
 		min_val = find_min(*stack_a);
 		if (min_val == (*stack_a)->value)
-			push(stack_a, stack_b);
+			push(stack_a, stack_b, 'b', bench);
 		else
 		{
 			while ((*stack_a)->value != min_val)
 			{
 				if (index_of(*stack_a, min_val) < stack_size(*stack_a) / 2)
-					rotate(stack_a);
+					rotate(stack_a, 'a', bench);
 				else
-					reverse_rotate(stack_a);
+					reverse_rotate(stack_a, 'a', bench);
 			}
-			push(stack_a, stack_b);
+			push(stack_a, stack_b, 'b', bench);
 		}
 	}
-
-	push_all(stack_b, stack_a);
+	push_all(stack_b, stack_a, 'a', bench);
 }
