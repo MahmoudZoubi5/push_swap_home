@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/01 21:31:57 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:33:31 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,26 @@ typedef struct s_stack
 	int				index;
 	struct s_stack	*next;
 }					t_stack;
+
+typedef struct s_bench
+{
+	int				is_bench;
+	double			disorder;
+	char			*strategy;
+	char			*time;
+	int				total_ops;
+	int				sa;
+	int				sb;
+	int				ss;
+	int				pa;
+	int				pb;
+	int				ra;
+	int				rb;
+	int				rr;
+	int				rra;
+	int				rrb;
+	int				rrr;
+}					t_bench;
 
 // stack:
 t_stack				*new_node(int value, int index);
@@ -56,11 +76,17 @@ size_t				ft_strlen(const char *s);
 t_stack				*parsing(int ac, char **av, int *bench);
 
 // operation
-void				push(t_stack **src, t_stack **dest);
-void				reverse_rotate(t_stack **stack);
-void				rotate(t_stack **stack);
-void				swap(t_stack **stack);
-void				reverse_rotate(t_stack **stack);
+void				push(t_stack **src, t_stack **dest, char op,
+						t_bench *bench);
+void				swap(t_stack **stack, char op, t_bench *bench);
+void				swap_a_swap_b(t_stack **stack_a, t_stack **stack_b,
+						t_bench *bench);
+void				rotate(t_stack **stack, char op, t_bench *bench);
+void				rotate_a_rotate_b(t_stack **stack_a, t_stack **stack_b,
+						t_bench *bench);
+void				reverse_rotate(t_stack **stack, char op, t_bench *bench);
+void				reverse_rotate_a_reverse_rotate_b(t_stack **stack_a,
+						t_stack **stack_b, t_bench *bench);
 
 // sort
 void				complex_radix_sort(t_stack **stack_a, t_stack **stack_b);

@@ -6,13 +6,13 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:33:07 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/02 17:11:38 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:08:26 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	push(t_stack **src, t_stack **dest, char op)
+void	push(t_stack **src, t_stack **dest, char op, t_bench *bench)
 {
 	t_stack	*temp;
 
@@ -22,4 +22,15 @@ void	push(t_stack **src, t_stack **dest, char op)
 	*src = (*src)->next;
 	temp->next = *dest;
 	*dest = temp;
+	if (op == 'a')
+	{
+		(bench->pa)++;
+		write(1, "pa", 2);
+	}
+	else if (op == 'b')
+	{
+		(bench->pb)++;
+		write(1, "pb", 2);
+	}
+	bench->total_ops++;
 }

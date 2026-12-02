@@ -6,13 +6,13 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:35:10 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/11/30 20:16:48 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:26:43 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	rotate(t_stack **stack)
+void	rotate(t_stack **stack, char op, t_bench *bench)
 {
 	t_stack	*temp;
 	t_stack	*last;
@@ -26,10 +26,24 @@ void	rotate(t_stack **stack)
 	*stack = temp->next;
 	temp->next = NULL;
 	last->next = temp;
+	if (op == 'a')
+	{
+		(bench->ra)++;
+		write(1, "ra", 2);
+	}
+	else if (op == 'b')
+	{
+		(bench->rb)++;
+		write(1, "rb", 2);
+	}
+	bench->total_ops++;
 }
 
-void	rotate_a_rotate_b(t_stack **stack_a, t_stack **stack_b)
+void	rotate_a_rotate_b(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
-	rotate(stack_a);
-	rotate(stack_b);
+	rotate(stack_a, 'r', bench);
+	rotate(stack_b, 'r', bench);
+	(bench->rr)++;
+	write(1, "rr", 2);
+	bench->total_ops--;
 }
