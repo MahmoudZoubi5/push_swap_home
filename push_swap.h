@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/01 21:09:20 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:31:57 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,5 +69,6 @@ void				simple_selection_sort(t_stack **stack_a, t_stack **stack_b);
 
 // other
 double				checking_disorder(t_stack *stack);
+void				assign_indices(t_stack *stack);
 
 #endif
