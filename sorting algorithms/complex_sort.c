@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 20:42:00 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/02 14:16:01 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:54:44 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,19 +46,20 @@ static int	get_max_bit(int size)
 
 void	complex_radix_sort(t_stack **stack_a, t_stack **stack_b)
 {
-	int size;
-	int bit;
-	int max_bit;
+	int		size;
+	int		bit;
+	int		max_bit;
+	t_stack	*temp;
 
 	assign_indices(*stack_a);
 	size = stack_size(*stack_a);
 	bit = 0;
 	max_bit = get_max_bit(size);
-	while (bit <= max_bit) // find the max bit
+	while (bit <= max_bit)
 	{
 		decide(stack_a, stack_b, bit, size);
 		push_all(stack_b, stack_a);
-		t_stack *temp = *stack_a;
+		temp = *stack_a;
 		while (temp != NULL)
 		{
 			temp = temp->next;

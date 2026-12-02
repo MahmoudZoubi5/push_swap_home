@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:51:02 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/01 21:31:46 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:55:39 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 void	assign_indices(t_stack *stack)
 {
-	t_stack *current;
-	t_stack *runner;
-	int index;
+	t_stack		*current;
+	t_stack		*runner;
+	int			index;
 
 	current = stack;
 	while (current)

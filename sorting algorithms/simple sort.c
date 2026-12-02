@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:12:21 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/01 21:09:37 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:56:32 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ int	index_of(t_stack *stack, int value)
 
 int	find_min(t_stack *s)
 {
-	int min;
-	
+	int	min;
+
 	min = s->value;
 	while (s)
 	{
@@ -43,7 +43,7 @@ int	find_min(t_stack *s)
 
 void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b)
 {
-	int min_val;
+	int	min_val;
 
 	while (*stack_a)
 	{
@@ -54,8 +54,7 @@ void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b)
 		{
 			while ((*stack_a)->value != min_val)
 			{
-				if (index_of(*stack_a, min_val) < stack_size(*stack_a)
-					/ 2)
+				if (index_of(*stack_a, min_val) < stack_size(*stack_a) / 2)
 					rotate(stack_a);
 				else
 					reverse_rotate(stack_a);
