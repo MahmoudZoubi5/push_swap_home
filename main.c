@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: oalzubi <oalzubi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 13:21:51 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/02 13:59:14 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:54:17 by oalzubi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ int	main(int ac, char **av)
 	// 	temp = temp->next;
 	// }
 	temp = copy_stack(stack_a);
-	complex_radix_sort(&temp, &stack_b);
+	//complex_radix_sort(&temp, &stack_b);
 	ft_printf("\nafter complex sort \n");
 	while (temp != NULL)
 	{
