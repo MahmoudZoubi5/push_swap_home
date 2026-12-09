@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oalzubi <oalzubi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 20:52:14 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/02 19:05:04 by oalzubi          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:41:31 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ void	push_chunks(t_stack **a, t_stack **b, t_bench *bench)
 	{
 		end = start + chunk_size - 1;
 		if (end >= size)
-		end = size - 1;
+			end = size - 1;
 		push_chunk(a, b, end, bench);
 		start += chunk_size;
 	}
@@ -79,7 +79,7 @@ void	push_back(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	pos;
 	int	size;
-	
+
 	while (*b)
 	{
 		size = stack_size(*b);
@@ -87,12 +87,12 @@ void	push_back(t_stack **a, t_stack **b, t_bench *bench)
 		if (pos <= size / 2)
 		{
 			while (pos-- > 0)
-			rotate(b, 'b', bench);
+				rotate(b, 'b', bench);
 		}
 		else
 		{
 			while (pos++ < size)
-			reverse_rotate(b, 'b', bench);
+				reverse_rotate(b, 'b', bench);
 		}
 		push(b, a, 'a', bench);
 	}
