@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/09 17:30:59 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:37:01 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ char				*ft_substr(char const *s, unsigned int start, size_t len);
 int					ft_strcmp(char *s1, char *s2);
 char				**ft_split(char const *s, char c);
 size_t				ft_strlen(const char *s);
+void				ft_putnbr_fd(int n, int fd);
 
 // main functions:
 t_stack				*parsing(int ac, char **av, t_bench *bench, int *flag);
@@ -94,6 +95,8 @@ void				complex_radix_sort(t_stack **stack_a, t_stack **stack_b,
 						t_bench *bench);
 void				medium_chunk_sort(t_stack **a, t_stack **b, t_bench *bench);
 void				simple_selection_sort(t_stack **stack_a, t_stack **stack_b,
+						t_bench *bench);
+void				adaptive_sort(t_stack **stack_a, t_stack **stack_b,
 						t_bench *bench);
 // other
 double				checking_disorder(t_stack *stack);

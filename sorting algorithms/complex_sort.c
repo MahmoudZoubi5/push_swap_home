@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 20:42:00 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/02 18:56:32 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:35:07 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	decide(t_stack **stack_a, t_stack **stack_b, int bit,
 	int	temp_val;
 	int	size;
 
-	size = stack_size(stack_a);
+	size = stack_size(*stack_a);
 	while (size--)
 	{
 		temp_val = (*stack_a)->index;
@@ -54,7 +54,7 @@ void	complex_radix_sort(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 
 	assign_indices(*stack_a);
 	bit = 0;
-	max_bit = get_max_bit(stack_size(stack_a));
+	max_bit = get_max_bit(stack_size(*stack_a));
 	while (bit <= max_bit)
 	{
 		decide(stack_a, stack_b, bit, bench);

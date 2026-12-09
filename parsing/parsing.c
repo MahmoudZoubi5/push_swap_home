@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 12:07:59 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/09 17:30:01 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:55:49 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,10 @@ t_stack	*parsing(int ac, char **av, t_bench *bench, int *flag)
 	stack = NULL;
 	if (no_argument(ac))
 	{
-		ft_printf("Error\n");
 		return (NULL);
 	}
 	*flag = check_flags(&av[1], bench);
-	if (flag == -1)
+	if (*flag == -1)
 	{
 		ft_printf("Error\n");
 		return (NULL);
@@ -37,6 +36,7 @@ t_stack	*parsing(int ac, char **av, t_bench *bench, int *flag)
 	if (stack == NULL || check_duplicate_number(stack))
 	{
 		ft_printf("Error\n");
+		clear(&stack);
 		return (NULL);
 	}
 	return (stack);

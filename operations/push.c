@@ -25,12 +25,12 @@ void	push(t_stack **src, t_stack **dest, char op, t_bench *bench)
 	if (op == 'a')
 	{
 		(bench->pa)++;
-		write(1, "pa", 2);
+		write(1, "pa\n", 3);
 	}
 	else if (op == 'b')
 	{
 		(bench->pb)++;
-		write(1, "pb", 2);
+		write(1, "pb\n", 3);
 	}
 	bench->total_ops++;
 }

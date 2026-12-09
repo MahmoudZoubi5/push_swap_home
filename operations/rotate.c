@@ -29,12 +29,12 @@ void	rotate(t_stack **stack, char op, t_bench *bench)
 	if (op == 'a')
 	{
 		(bench->ra)++;
-		write(1, "ra", 2);
+		write(1, "ra\n", 3);
 	}
 	else if (op == 'b')
 	{
 		(bench->rb)++;
-		write(1, "rb", 2);
+		write(1, "rb\n", 3);
 	}
 	bench->total_ops++;
 }
@@ -44,6 +44,6 @@ void	rotate_a_rotate_b(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 	rotate(stack_a, 'r', bench);
 	rotate(stack_b, 'r', bench);
 	(bench->rr)++;
-	write(1, "rr", 2);
+	write(1, "rr\n", 3);
 	bench->total_ops--;
 }
