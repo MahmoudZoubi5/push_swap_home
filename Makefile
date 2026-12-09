@@ -31,6 +31,7 @@ SRC			= main.c \
 			  sorting\ algorithms/assign_indices.c \
 			  sorting\ algorithms/complex_sort.c \
 			  sorting\ algorithms/medium.sort.c \
+			  sorting\ algorithms/sort_small.c \
 			  sorting\ algorithms/simple\ sort.c
 
 OBJ			= $(SRC:.c=.o)

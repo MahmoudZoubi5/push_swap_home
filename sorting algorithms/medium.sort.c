@@ -6,13 +6,13 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 20:52:14 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/09 16:41:31 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/10 01:11:05 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	max_position(t_stack *stack)
+static int	max_position(t_stack *stack)
 {
 	int	max;
 	int	pos;
@@ -34,7 +34,7 @@ int	max_position(t_stack *stack)
 	return (max_pos);
 }
 
-void	push_chunk(t_stack **a, t_stack **b, int end, t_bench *bench)
+static void	push_chunk(t_stack **a, t_stack **b, int end, t_bench *bench)
 {
 	int	i;
 	int	count;
@@ -53,7 +53,7 @@ void	push_chunk(t_stack **a, t_stack **b, int end, t_bench *bench)
 	}
 }
 
-void	push_chunks(t_stack **a, t_stack **b, t_bench *bench)
+static void	push_chunks(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	size;
 	int	chunk_size;
@@ -75,7 +75,7 @@ void	push_chunks(t_stack **a, t_stack **b, t_bench *bench)
 	}
 }
 
-void	push_back(t_stack **a, t_stack **b, t_bench *bench)
+static void	push_back(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	pos;
 	int	size;

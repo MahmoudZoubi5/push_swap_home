@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 18:39:55 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/11/25 20:41:09 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/10 00:08:50 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,6 @@ static int	check_argument(char *arg, t_stack **stack, int *index)
 	{
 		if (is_valid_number(split_ans[i], &num))
 			add_back(stack, new_node(num, *index++));
-		// if new node return null !!
 		else if (!is_valid_flag(split_ans[i]))
 		{
 			clear_split(split_ans);

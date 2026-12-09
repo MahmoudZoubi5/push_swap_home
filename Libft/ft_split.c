@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 17:22:42 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/11/23 16:07:51 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/10 01:57:15 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ static char	*f_create_worde(char **arr, char const *s, char c, int *j)
 		return (NULL);
 	}
 	*j += ft_strlen(ans);
-	(void) j;
+	(void)j;
 	return (ans);
 }
 
@@ -81,7 +81,7 @@ char	**ft_split(char const *s, char c)
 	int		j;
 
 	num_wordes = f_num_worde(s, c);
-	ans = (char **) malloc (sizeof(char *) * (num_wordes + 1));
+	ans = (char **)malloc(sizeof(char *) * (num_wordes + 1));
 	if (!ans)
 		return (NULL);
 	i = 0;
@@ -101,4 +101,3 @@ char	**ft_split(char const *s, char c)
 	ans[i] = NULL;
 	return (ans);
 }
-

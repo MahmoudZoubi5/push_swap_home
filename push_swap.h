@@ -95,6 +95,8 @@ void				complex_radix_sort(t_stack **stack_a, t_stack **stack_b,
 void				medium_chunk_sort(t_stack **a, t_stack **b, t_bench *bench);
 void				simple_selection_sort(t_stack **stack_a, t_stack **stack_b,
 						t_bench *bench);
+void				sort_small(t_stack **stack_a, t_stack **stack_b,
+						t_bench *bench);
 void				adaptive_sort(t_stack **stack_a, t_stack **stack_b,
 						t_bench *bench);
 // other

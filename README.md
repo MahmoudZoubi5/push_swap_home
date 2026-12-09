@@ -1,470 +1,109 @@
-*This activity has been created as part of the 42 curriculum by mahal-zo and oalzubi.*
+*This activity has been created as part of the 42 curriculum by mahal-zo, oalzubi.*
 
 # push_swap
 
-Sort a list of integers using two stacks and a limited set of operations. The
-program prints the operations on standard output and can also report sorting
-statistics on standard error.
-
----
-
-## Table of contents
-
-1. [Description](#description)
-2. [Instructions](#instructions)
-3. [Input rules and error handling](#input-rules-and-error-handling)
-4. [Architecture](#architecture)
-5. [The disorder metric](#the-disorder-metric)
-6. [Rank normalization](#rank-normalization)
-7. [Algorithms](#algorithms)
-8. [Bench mode](#bench-mode)
-9. [Operations](#operations)
-10. [Testing](#testing)
-11. [Resources](#resources)
-
----
-
 ## Description
 
-There are two stacks, `a` and `b`.
+`push_swap` is an algorithmic project in C that sorts a list of unique integers in ascending order using two stacks (`a` and `b`) and a restricted set of stack operations. Starting with all input integers in stack `a` and an empty stack `b`, the program calculates and prints on standard output the shortest sequence of operations required to sort stack `a`.
 
-- Stack `a` initially contains the input values.
-- Stack `b` starts empty.
-- The goal is to sort `a` in ascending order and leave `b` empty.
-- The program prints only the operations required to perform the sort.
-
-This implementation provides four strategies:
-
-| Strategy | Complexity class |
-|---|---|
-| `--simple` | O(n²) |
-| `--medium` | O(n√n) |
-| `--complex` | O(n log n) |
-| `--adaptive` | Automatically selects a strategy |
-
-Before sorting, the program measures disorder and can display statistics with
-`--bench`.
+The program implements four sorting strategies selectable via command-line flags (`--simple`, `--medium`, `--complex`, and `--adaptive` as default), measures initial stack disorder before sorting, and provides an optional `--bench` mode that reports sorting statistics on standard error.
 
 ---
 
 ## Instructions
 
-### Requirements
+### Compilation
 
-- A C compiler (`cc`)
-- `make`
-- Linux or macOS
-
-### Build
+Compile the project using `make` (compiled with `cc -Wall -Wextra -Werror`):
 
 ```sh
-make
+make        # build the push_swap executable
+make clean  # remove object files
+make fclean # remove object files and push_swap
+make re     # rebuild from scratch
 ```
 
-Useful targets:
+### Execution
 
 ```sh
-make clean   # remove object files
-make fclean  # remove object files and push_swap
-make re      # rebuild from scratch
-make         # build the push_swap executable
+./push_swap [flags] <numbers...>
 ```
 
-The project is compiled with `-Wall -Wextra -Werror`.
+Numbers can be passed as separate arguments or inside quoted space-separated strings. Duplicate values, non-integers, and numbers outside the `int` range (`INT_MIN` to `INT_MAX`) display `Error\n` on standard error. Running the program without arguments or with an already sorted list produces no output.
 
-### Run
+**Available flags:**
 
-```sh
-./push_swap [flags] numbers...
-```
-
-Flags can be placed in the argument list:
-
-| Flag | Meaning |
+| Flag | Description |
 |---|---|
-| `--simple` | Use selection sort |
-| `--medium` | Use chunk sort |
-| `--complex` | Use binary radix sort |
-| `--adaptive` | Select a strategy from disorder and stack size |
-| `--bench` | Print statistics to standard error |
+| `--simple` | Force the $O(n^2)$ selection-based algorithm |
+| `--medium` | Force the $O(n\sqrt{n})$ chunk-based algorithm |
+| `--complex` | Force the $O(n \log n)$ LSD binary radix algorithm |
+| `--adaptive` | Automatically select a strategy based on disorder (default) |
+| `--bench` | Print disorder percentage, strategy, and operation counts to `stderr` |
 
-If no strategy is specified, the adaptive strategy is used.
-
-Numbers can be passed as separate arguments or inside quoted strings:
+**Examples:**
 
 ```sh
-./push_swap 3 2 1
-./push_swap "3 2 1"
-./push_swap "3 2" 1
+./push_swap 2 1 3
+./push_swap "4 67 3 87 23"
+./push_swap --complex 5 4 3 2 1
+./push_swap --bench 4 67 3 87 23 >/dev/null
 ```
-
-### Examples
-
-```sh
-$ ./push_swap 2 1 3
-sa
-```
-
-```sh
-$ ./push_swap --bench 4 67 3 87 23 >/dev/null
-[bench] disorder: 68.00%
-[bench] strategy: Adaptive / O(n√n)
-[bench] total_ops: 10
-[bench] sa: 0 sb: 0 ss: 0 pa: 5 pb: 5
-[bench] ra: 0 rb: 2 rr: 0 rra: 0 rrb: 1 rrr: 0
-```
-
-The values shown by `--bench` depend on the input and selected strategy.
-
----
-
-## Input rules and error handling
-
-Valid integers must fit in the C `int` range:
-
-- `INT_MIN <= number <= INT_MAX`
-- An optional `+` or `-` sign is accepted.
-- Arguments are split on spaces.
-- Duplicate values are rejected.
-- Invalid integers and unknown tokens produce `Error\n` on standard error.
-
-```sh
-./push_swap 2147483647 -2147483648
-./push_swap "3 2" 1
-```
-
-Invalid examples:
-
-```sh
-./push_swap 1 2 1
-./push_swap 2147483648
-./push_swap 12a
-./push_swap --unknown 1 2
-```
-
-Running the program without arguments prints nothing.
-
-```sh
-./push_swap
-```
-
-The program also prints nothing for an input that is already sorted.
-
----
-
-## Architecture
-
-### File layout
-
-```text
-push_swap/
-├── Makefile
-├── README.md
-├── push_swap.h
-├── main.c
-├── checking_disorder.c
-├── Libft/
-│   ├── ft_putnbr_fd.c
-│   ├── ft_split.c
-│   ├── ft_strcmp.c
-│   ├── ft_strlen.c
-│   └── ft_substr.c
-├── parsing/
-│   ├── parsing.c
-│   ├── number_checker.c
-│   ├── check_duplicat_number.c
-│   ├── flag_checker.c
-│   └── flag_checker_hleper.c
-├── stack/
-│   ├── add_back.c
-│   ├── add_front.c
-│   ├── clear.c
-│   ├── delone.c
-│   ├── last.c
-│   ├── new_node.c
-│   ├── push_all.c
-│   └── size.c
-├── operations/
-│   ├── push.c
-│   ├── rotate.c
-│   ├── reverse_rotate.c
-│   └── swap.c
-└── sorting algorithms/
-    ├── adaptive_sort.c
-    ├── assign_indices.c
-    ├── complex_sort.c
-    ├── medium.sort.c
-    └── simple sort.c
-```
-
-### Data model
-
-```mermaid
-classDiagram
-    class t_stack {
-        int value
-        int index
-        t_stack* next
-    }
-    class t_bench {
-        int is_bench
-        double disorder
-        char* strategy
-        char* time
-        int total_ops
-        int sa
-        int sb
-        int ss
-        int pa
-        int pb
-        int ra
-        int rb
-        int rr
-        int rra
-        int rrb
-        int rrr
-    }
-    t_stack --> t_stack : next
-```
-
-| Type | Role |
-|---|---|
-| `t_stack` | A node in stack `a` or stack `b`. |
-| `t_stack.value` | The original integer value. |
-| `t_stack.index` | The normalized rank used by chunk and radix sorting. |
-| `t_bench` | Stores benchmark configuration and operation counters. |
-
-### Program workflow
-
-```mermaid
-flowchart TD
-    A["./push_swap arguments"] --> B{"No arguments?"}
-    B -- yes --> Z["Return without output"]
-    B -- no --> C["Parse flags"]
-    C --> D["Parse and validate numbers"]
-    D -- invalid --> E["Write Error to stderr"]
-    D -- valid --> F["Measure disorder"]
-    F --> G["Choose or run the requested strategy"]
-    G --> H{"--bench?"}
-    H -- yes --> I["Print statistics to stderr"]
-    H -- no --> J["Free stacks"]
-    I --> J
-    J --> K["Return"]
-```
-
----
-
-## The disorder metric
-
-`checking_disorder()` counts adjacent inverted pairs:
-
-```text
-disorder = adjacent pairs where left > right
-           ---------------------------------
-             number of adjacent pairs
-```
-
-Examples:
-
-| Input | Adjacent inversions | Disorder |
-|---|---:|---:|
-| `1 2 3` | 0 / 2 | 0.00 |
-| `3 2 1` | 2 / 2 | 1.00 |
-| `3 1 2` | 1 / 2 | 0.50 |
-
-The disorder is measured before sorting. Adaptive sorting uses it to choose
-between the simple and medium strategies for larger inputs.
-
----
-
-## Rank normalization
-
-The complex and medium strategies need normalized positions rather than the
-original integer values.
-
-```text
-values: 42  -7  900  15
-ranks :  2   0    3   1
-```
-
-`assign_indices()` replaces each node's `index` with the number of values
-smaller than it. This ensures ranks start at zero and have no gaps.
-
-Ranks allow:
-
-- chunk sorting to divide the input into ranges;
-- radix sorting to compare integer bits;
-- negative and positive values to be handled without special sorting logic.
 
 ---
 
 ## Algorithms
 
-### 1. Simple, O(n²): selection by minimum
+### Preprocessing: Disorder Metric & Rank Normalization
 
-The simple strategy repeatedly finds the minimum value in stack `a`, moves it
-to the top using the shortest route, and pushes it to `b`.
+* **Disorder Metric:** Before performing any moves, the program computes a disorder value in $[0, 1]$ representing how far stack `a` is from ascending order ($0$ = already sorted, $1$ = reverse sorted).
+* **Rank Normalization:** For `--medium` and `--complex`, each node's integer value is mapped to a zero-based rank (`0` to `n - 1`) corresponding to its sorted index, allowing negative and arbitrary integer values to be handled uniformly.
 
-After all values have been moved out:
+### 1. Simple Strategy (`--simple`) — Selection Sort ($O(n^2)$)
 
-1. Stack `b` contains values pushed from smallest to largest.
-2. `push_all()` moves every value back to `a`.
+* **Method:** Repeatedly finds the minimum element in stack `a`, rotates it to the top via the shortest path (`ra` or `rra`), and pushes it to stack `b` (`pb`). Once stack `a` is empty, all elements are pushed back to `a` (`pa`). Inputs of size $\le 5$ use a dedicated minimal-move routine ($\le 2$ operations for 3 elements, $\le 12$ operations for 5 elements).
+* **Justification & Complexity:** Acts as the $O(n^2)$ baseline algorithm. Each of the $n$ extractions takes up to $n / 2$ rotations, yielding $O(n^2)$ operations in the Push_swap model and $O(n)$ auxiliary space.
 
-This strategy is selected by `--simple`.
+### 2. Medium Strategy (`--medium`) — Chunk Sort ($O(n\sqrt{n})$)
 
-### 2. Medium, O(n√n): chunk sort
+* **Method:** Partitions normalized ranks into chunks of size $\approx \sqrt{n}$. Elements within the current rank range are pushed from `a` to `b` (`pb`), rotating `b` (`rb`) when needed to keep smaller values toward the bottom. Once `a` is empty, elements are returned from `b` to `a` in descending order by rotating the maximum rank to the top of `b` and executing `pa`.
+* **Justification & Complexity:** Grouping ranks into $\sqrt{n}$ chunks bounds the scan and rotation cost per element during distribution and re-collection to $O(\sqrt{n})$, resulting in $O(n\sqrt{n})$ operations overall and $O(n)$ space.
 
-The medium strategy assigns ranks and divides them into chunks.
+### 3. Complex Strategy (`--complex`) — LSD Binary Radix Sort ($O(n \log n)$)
 
-1. Calculate a chunk size close to the square root of the stack size.
-2. Push ranks from the lowest chunk to the highest chunk from `a` to `b`.
-3. Keep pushing the chunks until `a` is empty.
-4. Find the maximum in `b`, rotate it to the top, and push it to `a`.
-5. Repeat until `b` is empty.
+* **Method:** Processes normalized ranks bit by bit from the least significant bit (LSB) to the most significant bit (MSB). For each bit position, elements with bit `0` are pushed to `b` (`pb`), while elements with bit `1` are rotated to the bottom of `a` (`ra`). After inspecting all $n$ elements, all nodes in `b` are pushed back to `a` (`pa`).
+* **Justification & Complexity:** Non-comparative bitwise partitioning avoids nested search loops and guarantees predictable scaling on large inputs. It executes $\lceil \log_2 n \rceil$ passes with at most $2n$ operations per pass, achieving $O(n \log n)$ operations and $O(n)$ space.
 
-This strategy is selected by `--medium`.
+### 4. Adaptive Strategy (`--adaptive`, default)
 
-### 3. Complex, O(n log n): LSD binary radix sort
+The adaptive strategy selects the internal algorithm at runtime according to the measured disorder:
 
-The complex strategy normalizes all values to ranks, then processes their
-binary representation one bit at a time.
+| Disorder Regime | Threshold | Selected Technique | Time Upper Bound | Space |
+|---|---|---|---|---|
+| **Low disorder** | $\text{disorder} < 0.2$ | Simple selection / small sort | $O(n^2)$ | $O(n)$ |
+| **Medium disorder** | $0.2 \le \text{disorder} < 0.5$ | Chunk-based sorting | $O(n\sqrt{n})$ | $O(n)$ |
+| **High disorder** | $\text{disorder} \ge 0.5$ | LSD binary radix sort | $O(n \log n)$ | $O(n)$ |
 
-For each bit:
-
-1. Move nodes with a zero bit to `b`.
-2. Move nodes with a one bit to the bottom of `a` using `ra`.
-3. Move nodes from `b` back to `a`.
-4. Continue until every bit has been processed.
-
-This is a binary LSD radix sort.
-
-### 4. Adaptive: choose by disorder
-
-The adaptive strategy is the default and uses the following rules:
-
-| Condition | Strategy |
-|---|---|
-| Stack size is 5 or fewer | Simple |
-| Disorder is less than 0.2 | Simple |
-| Disorder is at least 0.2 and less than 0.5 | Medium |
-| Disorder is at least 0.5 | Complex |
-
-For example:
-
-```text
-4 67 3 87 23
-adjacent inversions: 3
-disorder: 0.75
-strategy: complex
-```
-
-The actual disorder value is calculated from adjacent stack pairs.
+* **Rationale for Thresholds:**
+  * **$< 0.2$:** Nearly sorted inputs have minimal inversions, making direct extraction faster in practice than paying the fixed multi-pass overhead of chunking or radix bit passes.
+  * **$0.2 \le \text{disorder} < 0.5$:** Moderate disorder introduces too many inversions for $O(n^2)$ extraction to remain efficient, whereas chunk sorting resolves local clusters in $O(n\sqrt{n})$ operations without full $\log_2 n$ bitwise passes.
+  * **$\ge 0.5$:** Heavily disordered inputs approach worst-case inversion counts; LSD radix sort guarantees $O(n \log n)$ scaling well below the 100-number ($< 700$ ops) and 500-number ($< 5500$ ops) benchmark thresholds.
 
 ---
 
-## Bench mode
+## Contributions
 
-Use `--bench` to print a diagnostic report to standard error:
-
-```sh
-./push_swap --bench 3 2 1
-```
-
-The report contains:
-
-- disorder percentage;
-- strategy name and complexity;
-- total operation count;
-- individual counters for `sa`, `sb`, `ss`;
-- individual counters for `pa`, `pb`;
-- individual counters for rotations and reverse rotations.
-
-The operation list is still printed on standard output.
-
----
-
-## Operations
-
-| Operation | Effect |
-|---|---|
-| `sa` | Swap the first two elements of `a` |
-| `sb` | Swap the first two elements of `b` |
-| `ss` | Swap the top two elements of both stacks |
-| `pa` | Push the top of `b` onto `a` |
-| `pb` | Push the top of `a` onto `b` |
-| `ra` | Rotate `a` upward |
-| `rb` | Rotate `b` upward |
-| `rr` | Rotate both stacks upward |
-| `rra` | Reverse-rotate `a` |
-| `rrb` | Reverse-rotate `b` |
-| `rrr` | Reverse-rotate both stacks |
-
-Operations are printed using `write()`. Each executed operation increments its
-counter and the total operation counter.
-
----
-
-## Testing
-
-### Build check
-
-```sh
-make re
-```
-
-### Clean build check
-
-```sh
-make fclean
-make
-```
-
-### Simple inputs
-
-```sh
-./push_swap 1 2 3
-./push_swap 3 2 1
-./push_swap --simple 5 4 3 2 1
-./push_swap --medium 5 4 3 2 1
-./push_swap --complex 5 4 3 2 1
-./push_swap --adaptive 5 4 3 2 1
-./push_swap --bench 5 4 3 2 1 >/dev/null
-```
-
-### Duplicate and invalid inputs
-
-```sh
-./push_swap 1 2 1
-./push_swap 12a
-./push_swap 2147483648
-```
-
-### Random input
-
-Generate 100 random numbers and verify the operation count:
-
-```sh
-ARG=$(seq 1 100 | shuf | tr '\n' ' ')
-./push_swap $ARG | wc -l
-```
-
-Generate 500 random numbers:
-
-```sh
-ARG=$(seq 1 500 | shuf | tr '\n' ' ')
-./push_swap --bench $ARG >/dev/null
-```
-
-To verify the result, use `checker_linux` when it is available:
-
-```sh
-ARG=$(seq 1 500 | shuf | tr '\n' ' ')
-./push_swap $ARG | ./checker_linux $ARG
-```
+* **`mahal-zo`:** Argument parsing and input validation, stack data structure and core stack operations (`sa`, `pb`, `ra`, `rra`, etc.), simple and adaptive sorting logic, and `--bench` statistics tracking.
+* **`oalzubi`:** Disorder metric calculation, rank normalization, medium (chunk) and complex (radix) sorting algorithms, Makefile, and edge-case testing.
 
 ---
 
 ## Resources
 
-- [Sorting algorithms](https://en.wikipedia.org/wiki/Sorting_algorithm)
-- C standard library documentation for `write`, `malloc`, and `free`
+* [Sorting Algorithms — Wikipedia](https://en.wikipedia.org/wiki/Sorting_algorithm)
+* [Radix Sort — GeeksforGeeks](https://www.geeksforgeeks.org/radix-sort/)
+* Linux / POSIX manual pages (`man 2 write`, `man 3 malloc`, `man 3 free`)
+
+### AI Usage
+
+AI tools were used during this project to review algorithmic time and space complexity arguments under the Push_swap operation model, verify edge cases for input parsing and small-stack sorting ($n \le 5$), and refine the structure of this `README.md`. All C source code, data structures, and sorting implementations were written, debugged, and validated by both learners.

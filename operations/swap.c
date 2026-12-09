@@ -25,12 +25,12 @@ void	swap(t_stack **stack, char op, t_bench *bench)
 	if (op == 'a')
 	{
 		(bench->sa)++;
-		write(1, "sa", 2);
+		write(1, "sa\n", 3);
 	}
 	else if (op == 'b')
 	{
 		(bench->sb)++;
-		write(1, "sb", 2);
+		write(1, "sb\n", 3);
 	}
 	bench->total_ops++;
 }
