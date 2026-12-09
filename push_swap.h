@@ -96,7 +96,8 @@ void				reverse_rotate_a_reverse_rotate_b(t_stack **stack_a,
 // sort
 void				complex_radix_sort(t_stack **stack_a, t_stack **stack_b,
 						t_bench *bench);
-void				medium_chunk_sort(t_stack **a, t_stack **b);
+void				medium_chunk_sort(t_stack **a, t_stack **b,
+						t_bench *bench);
 void				simple_selection_sort(t_stack **stack_a, t_stack **stack_b,
 						t_bench *bench);
 // other
