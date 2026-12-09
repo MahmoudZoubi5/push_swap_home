@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:34:11 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/02 18:32:21 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:42:30 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,12 +29,12 @@ void	reverse_rotate(t_stack **stack, char op, t_bench *bench)
 	if (op == 'a')
 	{
 		(bench->rra)++;
-		write(1, "rra", 2);
+		write(1, "rra", 3);
 	}
 	else if (op == 'b')
 	{
 		(bench->rrb)++;
-		write(1, "rrb", 2);
+		write(1, "rrb", 3);
 	}
 	bench->total_ops++;
 }
@@ -45,6 +45,6 @@ void	reverse_rotate_a_reverse_rotate_b(t_stack **stack_a, t_stack **stack_b,
 	reverse_rotate(stack_a, 'r', bench);
 	reverse_rotate(stack_b, 'r', bench);
 	(bench->rrr)++;
-	write(1, "rrr", 2);
+	write(1, "rrr", 3);
 	bench->total_ops--;
 }

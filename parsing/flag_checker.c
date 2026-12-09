@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 14:32:22 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/11/25 19:56:58 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:25:18 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	is_valid_flag(char *flag)
 		|| is_adaptive(flag) || is_bench(flag));
 }
 
-int	check_flags(char **str_array, int *bench)
+int	check_flags(char **str_array, t_bench *bench)
 {
 	int	number_of_flags;
 	int	ans;
@@ -36,12 +36,12 @@ int	check_flags(char **str_array, int *bench)
 		else if (is_adaptive(*str_array))
 			ans = 4;
 		else if (is_bench(*str_array))
-			*bench = *bench + 1;
+			bench->is_bench += 1;
 		if (is_valid_flag(*str_array))
 			number_of_flags++;
 		(str_array)++;
 	}
-	if (number_of_flags > 2 || *bench > 1 || (*bench == 0
+	if (number_of_flags > 2 || bench->is_bench > 1 || (bench->is_bench == 0
 			&& number_of_flags == 2))
 		return (-1);
 	return (ans);

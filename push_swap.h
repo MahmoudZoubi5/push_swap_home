@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/09 17:04:08 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:30:59 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ int					is_complex(char *flag);
 int					is_adaptive(char *flag);
 int					is_bench(char *flag);
 int					is_valid_flag(char *flag);
-int					check_flags(char **str_array, int *bench);
+int					check_flags(char **str_array, t_bench *bench);
 
 // libft:
 char				*ft_substr(char const *s, unsigned int start, size_t len);
@@ -74,7 +74,7 @@ char				**ft_split(char const *s, char c);
 size_t				ft_strlen(const char *s);
 
 // main functions:
-t_stack				*parsing(int ac, char **av, t_bench *bench);
+t_stack				*parsing(int ac, char **av, t_bench *bench, int *flag);
 
 // operation
 void				push(t_stack **src, t_stack **dest, char op,
