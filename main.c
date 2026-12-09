@@ -90,7 +90,7 @@ void	print_bench(t_bench bench)
 	write_bench_counts(bench);
 }
 
-void	main(int ac, char **av)
+int	main(int ac, char **av)
 {
 	t_bench	bench = {0};
 	t_stack	*stack_a;
@@ -98,10 +98,11 @@ void	main(int ac, char **av)
 
 	stack_a = parsing(ac, av, &bench, &flag);
 	if (stack_a == NULL)
-		return ;
+		return (0);
 	controller(flag, stack_a, &bench);
 	if (bench.is_bench == 1)
 		print_bench(bench);
+	return (0);
 }
 
 

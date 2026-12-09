@@ -29,13 +29,13 @@ t_stack	*parsing(int ac, char **av, t_bench *bench, int *flag)
 	*flag = check_flags(&av[1], bench);
 	if (*flag == -1)
 	{
-		ft_printf("Error\n");
+		write(2, "Error\n", 6);
 		return (NULL);
 	}
 	stack = check_number(&av[1]);
 	if (stack == NULL || check_duplicate_number(stack))
 	{
-		ft_printf("Error\n");
+		write(2, "Error\n", 6);
 		clear(&stack);
 		return (NULL);
 	}
