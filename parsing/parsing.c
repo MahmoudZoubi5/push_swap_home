@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 12:07:59 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/01 21:37:22 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:01:08 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	no_argument(int size)
 	return (size == 1);
 }
 
-t_stack	*parsing(int ac, char **av, int *bench)
+t_stack	*parsing(int ac, char **av, t_bench *bench)
 {
 	t_stack	*stack;
 
