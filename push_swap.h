@@ -6,10 +6,9 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/09 16:58:34 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:04:08 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
@@ -75,7 +74,7 @@ char				**ft_split(char const *s, char c);
 size_t				ft_strlen(const char *s);
 
 // main functions:
-t_stack				*parsing(int ac, char **av, int *bench);
+t_stack				*parsing(int ac, char **av, t_bench *bench);
 
 // operation
 void				push(t_stack **src, t_stack **dest, char op,
