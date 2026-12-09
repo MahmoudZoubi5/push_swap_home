@@ -3,16 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oalzubi <oalzubi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:24:44 by oalzubi           #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/02 19:00:46 by mahal-zo         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/02 19:04:59 by oalzubi          ###   ########.fr       */
->>>>>>> 0bf0ed3 (refactor: update author information and improve function signatures in medium.sort.c)
+/*   Updated: 2026/12/09 16:55:45 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
@@ -96,8 +93,7 @@ void				reverse_rotate_a_reverse_rotate_b(t_stack **stack_a,
 // sort
 void				complex_radix_sort(t_stack **stack_a, t_stack **stack_b,
 						t_bench *bench);
-void				medium_chunk_sort(t_stack **a, t_stack **b,
-						t_bench *bench);
+void				medium_chunk_sort(t_stack **a, t_stack **b, t_bench *bench);
 void				simple_selection_sort(t_stack **stack_a, t_stack **stack_b,
 						t_bench *bench);
 // other
