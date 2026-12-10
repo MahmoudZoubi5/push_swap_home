@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/23 13:21:51 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/10 20:19:50 by mahal-zo         ###   ########.fr       */
+/*   Created: 2026/12/11 00:09:28 by mahal-zo          #+#    #+#             */
+/*   Updated: 2026/12/11 00:09:30 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ static void	write_bench_counts(t_bench bench)
 	write(2, "\n", 1);
 }
 
-void	print_bench(t_bench bench)
+static void	print_bench(t_bench bench)
 {
 	int	value;
 

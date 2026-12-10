@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 17:01:09 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/10 01:57:25 by mahal-zo         ###   ########.fr       */
+/*   Created: 2026/12/11 00:08:38 by mahal-zo          #+#    #+#             */
+/*   Updated: 2026/12/11 00:08:39 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	add_back(t_stack **st, t_stack *new)
 
 	if ((*st) == NULL)
 	{
-		(*st) = new;
+		add_front(st, new);
 	}
 	else
 	{

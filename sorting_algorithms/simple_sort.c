@@ -5,14 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/15 17:12:21 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/02 18:59:03 by mahal-zo         ###   ########.fr       */
+/*   Created: 2026/12/11 00:08:24 by mahal-zo          #+#    #+#             */
+/*   Updated: 2026/12/11 00:08:25 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	index_of(t_stack *stack, int value)
+static int	index_of(t_stack *stack, int value)
 {
 	int	index;
 
@@ -27,7 +27,7 @@ int	index_of(t_stack *stack, int value)
 	return (-1);
 }
 
-int	find_min(t_stack *s)
+static int	find_min(t_stack *s)
 {
 	int	min;
 
@@ -46,6 +46,8 @@ void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b,
 {
 	int	min_val;
 
+	if (!stack_a || !*stack_a || is_sorted(*stack_a))
+		return ;
 	while (*stack_a)
 	{
 		min_val = find_min(*stack_a);
@@ -60,6 +62,8 @@ void	simple_selection_sort(t_stack **stack_a, t_stack **stack_b,
 				else
 					reverse_rotate(stack_a, 'a', bench);
 			}
+			if (is_sorted(*stack_a))
+				break ;
 			push(stack_a, stack_b, 'b', bench);
 		}
 	}

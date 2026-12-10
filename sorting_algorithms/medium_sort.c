@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/16 20:52:14 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/12/10 01:11:05 by mahal-zo         ###   ########.fr       */
+/*   Created: 2026/12/11 00:08:20 by mahal-zo          #+#    #+#             */
+/*   Updated: 2026/12/11 00:08:21 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,14 @@ static int	max_position(t_stack *stack)
 	int	pos;
 	int	max_pos;
 
-	max = stack->value;
+	max = stack->index;
 	pos = 0;
 	max_pos = 0;
 	while (stack)
 	{
-		if (stack->value > max)
+		if (stack->index > max)
 		{
-			max = stack->value;
+			max = stack->index;
 			max_pos = pos;
 		}
 		stack = stack->next;
@@ -100,6 +100,9 @@ static void	push_back(t_stack **a, t_stack **b, t_bench *bench)
 
 void	medium_chunk_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
+	if (!a || !*a || is_sorted(*a))
+		return ;
+	assign_indices(*a);
 	push_chunks(a, b, bench);
 	push_back(a, b, bench);
 }

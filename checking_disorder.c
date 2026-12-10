@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/05 23:05:53 by oalzubi           #+#    #+#             */
-/*   Updated: 2026/11/28 21:51:42 by mahal-zo         ###   ########.fr       */
+/*   Created: 2026/12/11 00:09:23 by mahal-zo          #+#    #+#             */
+/*   Updated: 2026/12/11 00:09:24 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,27 @@
 
 double	checking_disorder(t_stack *stack)
 {
-	t_stack		*current;
-	double		disorder_count;
-	double		total_count;
+	t_stack	*current;
+	t_stack	*runner;
+	double	disorder_count;
+	double	total_count;
 
 	current = stack;
 	disorder_count = 0;
 	total_count = 0;
-	while (current && current->next)
+	while (current)
 	{
-		if (current->value > current->next->value)
-			disorder_count++;
-		total_count++;
+		runner = current->next;
+		while (runner)
+		{
+			if (current->value > runner->value)
+				disorder_count++;
+			total_count++;
+			runner = runner->next;
+		}
 		current = current->next;
 	}
+	if (total_count == 0)
+		return (0);
 	return (disorder_count / total_count);
 }

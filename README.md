@@ -4,7 +4,7 @@
 
 ## Description
 
-`push_swap` is an algorithmic project in C that sorts a list of unique integers in ascending order using two stacks (`a` and `b`) and a restricted set of stack operations. Starting with all input integers in stack `a` and an empty stack `b`, the program calculates and prints on standard output the shortest sequence of operations required to sort stack `a`.
+`push_swap` is an algorithmic project in C that sorts a list of unique integers in ascending order using two stacks (`a` and `b`) and a restricted set of stack operations. Starting with all input integers in stack `a` and an empty stack `b`, the program calculates and prints a valid sequence of operations that sorts stack `a`.
 
 The program implements four sorting strategies selectable via command-line flags (`--simple`, `--medium`, `--complex`, and `--adaptive` as default), measures initial stack disorder before sorting, and provides an optional `--bench` mode that reports sorting statistics on standard error.
 
@@ -102,8 +102,8 @@ The adaptive strategy selects the internal algorithm at runtime according to the
 
 * [Sorting Algorithms — Wikipedia](https://en.wikipedia.org/wiki/Sorting_algorithm)
 * [Radix Sort — GeeksforGeeks](https://www.geeksforgeeks.org/radix-sort/)
-* Linux / POSIX manual pages (`man 2 write`, `man 3 malloc`, `man 3 free`)
 
 ### AI Usage
 
 AI tools were used during this project to review algorithmic time and space complexity arguments under the Push_swap operation model, verify edge cases for input parsing and small-stack sorting ($n \le 5$), and refine the structure of this `README.md`. All C source code, data structures, and sorting implementations were written, debugged, and validated by both learners.
+

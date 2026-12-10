@@ -27,6 +27,7 @@ SRC = main.c \
 	stack/new_node.c \
 	stack/push_all.c \
 	stack/size.c \
+	stack/is_sorted.c \
 	sorting_algorithms/adaptive_sort.c \
 	sorting_algorithms/assign_indices.c \
 	sorting_algorithms/complex_sort.c \

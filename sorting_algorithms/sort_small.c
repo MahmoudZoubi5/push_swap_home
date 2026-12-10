@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 00:36:00 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/10 01:16:41 by mahal-zo         ###   ########.fr       */
+/*   Created: 2026/12/11 00:08:31 by mahal-zo          #+#    #+#             */
+/*   Updated: 2026/12/11 00:08:32 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	sort_small(t_stack **a, t_stack **b, t_bench *bench)
 	t_stack	*current;
 	int		size;
 
-	if (!a || !*a)
+	if (!a || !*a || is_sorted(*a))
 		return ;
 	size = stack_size(*a);
 	current = *a;
