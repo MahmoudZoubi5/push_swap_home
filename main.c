@@ -6,7 +6,7 @@
 /*   By: mahal-zo <mahal-zo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 13:21:51 by mahal-zo          #+#    #+#             */
-/*   Updated: 2026/12/10 02:11:24 by mahal-zo         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:19:50 by mahal-zo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ static void	controller(int flag, t_stack *stack_a, t_bench *bench)
 	clear(&stack_a);
 	clear(&stack_b);
 }
-
 
 static void	write_bench_counts(t_bench bench)
 {
@@ -86,7 +85,7 @@ void	print_bench(t_bench bench)
 	write_bench_counts(bench);
 }
 
-void	inti_bench(t_bench *bench)
+static void	initiate_bench(t_bench *bench)
 {
 	bench->disorder = 0;
 	bench->is_bench = 0;
@@ -112,7 +111,7 @@ int	main(int ac, char **av)
 	t_stack	*stack_a;
 	int		flag;
 
-	inti_bench(&bench);
+	initiate_bench(&bench);
 	stack_a = parsing(ac, av, &bench, &flag);
 	if (stack_a == NULL)
 		return (0);

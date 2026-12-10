@@ -94,7 +94,7 @@ The adaptive strategy selects the internal algorithm at runtime according to the
 ## Contributions
 
 * **`mahal-zo`:** Argument parsing and input validation, stack data structure and core stack operations (`sa`, `pb`, `ra`, `rra`, etc.), simple and adaptive sorting logic, and `--bench` statistics tracking.
-* **`oalzubi`:** Disorder metric calculation, rank normalization, medium (chunk) and complex (radix) sorting algorithms, Makefile, and edge-case testing.
+* **`oalzubi`:** Disorder metric calculation, rank normalization, medium (chunk) and complex (radix) sorting_algorithms, Makefile, and edge-case testing.
 
 ---
 
